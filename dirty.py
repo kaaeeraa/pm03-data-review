@@ -53,9 +53,9 @@ def detect_outliers_iqr(df: pd.DataFrame, column: str) -> dict:
 def aggregate_metrics_by_group(df: pd.DataFrame) -> dict:
     agg_dict: dict = {}
     for _, row in df.iterrows():
-        sex = row["Sex"] if pd.notna(row["Sex"]) else "unknown"
+        gender = row["Sex"] if pd.notna(row["Sex"]) else "unknown"
         pclass = int(row["Pclass"]) if pd.notna(row["Pclass"]) else 0
-        group_key = f"{sex}_class_{pclass}"
+        group_key = f"{gender}_class_{pclass}"
 
         if group_key not in agg_dict:
             agg_dict[group_key] = {

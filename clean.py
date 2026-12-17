@@ -78,9 +78,9 @@ def aggregate_metrics_by_group(df: pd.DataFrame) -> dict:
     )
 
     result: dict = {}
-    for (sex, pclass), row in grouped.iterrows():
+    for (gender, pclass), row in grouped.iterrows():
         total = int(row["rows"])
-        key = f"{sex}_class_{int(pclass)}"
+        key = f"{gender}_class_{int(pclass)}"
         result[key] = {
             "rows": total,
             "survival_rate": round(float(row["survived_sum"]) / total, 4) if total else 0.0,
